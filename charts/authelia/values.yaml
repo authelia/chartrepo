@@ -2282,6 +2282,8 @@ configMap:
     #       type: [string, integer]
     #     inactivity:
     #       type: [string, integer]
+    #     remember_me:
+    #       type: [string, integer]
     # @schema
     # -- Session Cookies list.
     cookies: []
@@ -2320,7 +2322,7 @@ configMap:
 
         ## Cookie Remember Me value override for this individual cookie. Otherwise, uses the default value above where
         ## more descriptive information about this value exists.
-        # inactivity: ''
+        # remember_me: ''
 
     redis:
       # -- Enable the use of redis.
@@ -3240,19 +3242,15 @@ configMap:
       #     introspection_encrypted_response_enc:
       #       type: string
       #       enum: ['A128CBC-HS256', 'A192CBC-HS384', 'A256CBC-HS512', 'A128GCM', 'A192GCM', 'A256GCM', 'none', '']
-      #     request_object_signed_response_key_id:
+      #     request_object_signing_alg:
       #       type: string
-      #     request_object_signed_response_alg:
-      #       type: string
-      #       enum: ['HS256', 'HS384', 'HS512', 'RS256', 'RS384', 'RS512', 'PS256', 'PS384', 'PS512', 'ES256', 'ES384', 'ES512', 'Ed25519', 'EdDSA', 'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87', 'none', '']
-      #     request_object_encrypted_response_key_id:
-      #       type: string
-      #     request_object_encrypted_response_alg:
+      #       enum: ['RS256', 'RS384', 'RS512', 'PS256', 'PS384', 'PS512', 'ES256', 'ES384', 'ES512', 'Ed25519', 'EdDSA', 'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87', 'none', '']
+      #     request_object_encryption_alg:
       #       type: string
       #       enum: ['RSA1_5', 'RSA-OAEP', 'RSA-OAEP-256', 'A128KW', 'A192KW', 'A256KW', 'dir', 'ECDH-ES', 'ECDH-ES+A128KW', 'ECDH-ES+A192KW', 'ECDH-ES+A256KW', 'A128GCMKW', 'A192GCMKW', 'A256GCMKW', 'PBES2-HS256+A128KW', 'PBES2-HS384+A192KW', 'PBES2-HS512+A256KW', 'none', '']
-      #     request_object_encrypted_response_enc:
+      #     request_object_encryption_enc:
       #       type: string
-      #       enum: ['A128CBC-HS256', 'A192CBC-HS384', 'A256CBC-HS512', 'A128GCM', 'A192GCM', 'A256GCM', 'none', '']
+      #       enum: ['A128CBC-HS256', 'A192CBC-HS384', 'A256CBC-HS512', 'A128GCM', 'A192GCM', 'A256GCM', '']
       #     token_endpoint_auth_method:
       #       type: string
       #       enum: ['client_secret_basic', 'client_secret_post', 'client_secret_jwt', 'private_key_jwt', 'none']
@@ -3271,10 +3269,10 @@ configMap:
       #     introspection_endpoint_auth_signing_alg:
       #       type: string
       #       enum: ['HS256', 'HS384', 'HS512', 'RS256', 'RS384', 'RS512', 'PS256', 'PS384', 'PS512', 'ES256', 'ES384', 'ES512', 'Ed25519', 'EdDSA', 'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87', 'none', '']
-      #     pushed_authorization_endpoint_auth_method:
+      #     pushed_authorization_request_endpoint_auth_method:
       #       type: string
       #       enum: ['client_secret_basic', 'client_secret_post', 'client_secret_jwt', 'private_key_jwt', 'none']
-      #     pushed_authorization_endpoint_auth_signing_alg:
+      #     pushed_authorization_request_endpoint_auth_signing_alg:
       #       type: string
       #       enum: ['HS256', 'HS384', 'HS512', 'RS256', 'RS384', 'RS512', 'PS256', 'PS384', 'PS512', 'ES256', 'ES384', 'ES512', 'Ed25519', 'EdDSA', 'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87', 'none', '']
       #     allow_multiple_auth_methods:
