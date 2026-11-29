@@ -1720,7 +1720,7 @@
                       "public": {
                         "type": "boolean"
                       },
-                      "pushed_authorization_endpoint_auth_method": {
+                      "pushed_authorization_request_endpoint_auth_method": {
                         "enum": [
                           "client_secret_basic",
                           "client_secret_post",
@@ -1730,7 +1730,7 @@
                         ],
                         "type": "string"
                       },
-                      "pushed_authorization_endpoint_auth_signing_alg": {
+                      "pushed_authorization_request_endpoint_auth_signing_alg": {
                         "enum": [
                           "HS256",
                           "HS384",
@@ -1761,7 +1761,7 @@
                         },
                         "type": "array"
                       },
-                      "request_object_encrypted_response_alg": {
+                      "request_object_encryption_alg": {
                         "enum": [
                           "RSA1_5",
                           "RSA-OAEP",
@@ -1785,7 +1785,7 @@
                         ],
                         "type": "string"
                       },
-                      "request_object_encrypted_response_enc": {
+                      "request_object_encryption_enc": {
                         "enum": [
                           "A128CBC-HS256",
                           "A192CBC-HS384",
@@ -1793,19 +1793,12 @@
                           "A128GCM",
                           "A192GCM",
                           "A256GCM",
-                          "none",
                           ""
                         ],
                         "type": "string"
                       },
-                      "request_object_encrypted_response_key_id": {
-                        "type": "string"
-                      },
-                      "request_object_signed_response_alg": {
+                      "request_object_signing_alg": {
                         "enum": [
-                          "HS256",
-                          "HS384",
-                          "HS512",
                           "RS256",
                           "RS384",
                           "RS512",
@@ -1823,9 +1816,6 @@
                           "none",
                           ""
                         ],
-                        "type": "string"
-                      },
-                      "request_object_signed_response_key_id": {
                         "type": "string"
                       },
                       "request_uris": {
@@ -3989,6 +3979,13 @@
                   "path": {
                     "type": "string"
                   },
+                  "remember_me": {
+                    "required": [],
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  },
                   "same_site": {
                     "enum": [
                       "lax",
@@ -4078,7 +4075,7 @@
             },
             "redis": {
               "additionalProperties": false,
-              "description": "# Cookie Remember Me value override for this individual cookie. Otherwise, uses the default value above where\n# more descriptive information about this value exists.\ninactivity: ''",
+              "description": "# Cookie Remember Me value override for this individual cookie. Otherwise, uses the default value above where\n# more descriptive information about this value exists.\nremember_me: ''",
               "properties": {
                 "database_index": {
                   "default": 0,
