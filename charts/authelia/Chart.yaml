@@ -1,6 +1,6 @@
 apiVersion: v2
 name: authelia
-version: 0.11.23
+version: 0.11.24
 kubeVersion: ">= 1.30.0-0"
 description: Authelia is a Single Sign-On Multi-Factor portal for web apps
 type: application
@@ -45,9 +45,7 @@ annotations:
   artifacthub.io/category: security
   artifacthub.io/changes: |
     - kind: fixed
-      description: The 'remember_me' value of the 'configMap.session.cookies' entries could not be configured as it was missing from the schema.
-    - kind: fixed
-      description: The OpenID Connect 1.0 client schema used the incorrect names for the pushed authorization request endpoint authentication and request object signing and encryption options.
+      description: Rendering with Helm 4.3.3 no longer requires disabling JSON Schema validation or retrieving external definitions.
   artifacthub.io/images: |
     - name: authelia/authelia
       image: ghcr.io/authelia/authelia:4.39.24
